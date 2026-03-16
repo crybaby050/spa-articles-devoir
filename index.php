@@ -13,8 +13,21 @@ if ($page == 'liste'){
     require_once __DIR__ . '/ajout.php';
 }elseif($page == 'detail'){
     require_once __DIR__ . '/detail.php';
-}
-else{
+}elseif($page == 'supprimer'){
+    //Traitement de suppression d'un article
+    if(isset($_GET['id']) && !empty($_GET['id'])) {
+        $id = (int)$_GET['id'];
+        
+        $resultat = supprimerArticle($id);
+        if($resultat) {
+            header('Location: ' . WEBROOT . '?page=liste&success=supprime');
+            exit;
+        } else {
+            header('Location: ' . WEBROOT . '?page=liste&error=tache_non_trouvee');
+            exit;
+        }
+    }
+}else{
     echo 'Page vide';
 }
 ?>
