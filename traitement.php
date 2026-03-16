@@ -4,10 +4,12 @@ require_once('fonction.php');
 $articles = getAllArticles();
 
 //Traitement d'ajout de d'article
+$categories = findAllCategories();
+
 if(isset($_POST['enregistrer'])){
     $titre = trim($_POST['titre']);
-    $categorie = trim($_POST['categorie']);
-    $cont = trim($_POST['cont']);
-    addArticles($titre,$categorie,$cont);
+    $categorie = intval($_POST['categorie'] ?? 0);
+    $cont = trim($_POST['contenue']);
+    addArticles($titre, $categorie, $cont);
     header("Location:".WEBROOT."?page=liste");
 }

@@ -28,8 +28,23 @@ function addArticles($title, $categorie, $cont){
     $newArticles = [
         'id' => newId(),
         'titre' => $title,
-        'catergorie_id' => $categorie,
+        'categorie_id' => $categorie,
         'contenue' => $cont
     ];
     $_SESSION['articles'][] = $newArticles;
+    return $newArticles;
 }
+
+function findAllCategories(){
+    return $_SESSION['categories'];
+}
+/*
+function findCategorieIdByLibelle(string $lib):int{
+    foreach($_SESSION['categories'] as $categorie){
+        if(strtolower($categorie['libelle']) == strtolower($lib)){
+            return $categorie['id'];
+        }
+    }
+    return null;
+}
+*/

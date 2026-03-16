@@ -50,7 +50,7 @@ require_once __DIR__. '/traitement.php';
 
                         <td class="px-6 py-4 font-medium text-gray-800"><?= $article['titre'] ?></td>
 
-                        <td class="px-6 py-4 text-gray-600"><?= htmlspecialchars(findCategorieById($article['categorie'])) ?></td>
+                        <td class="px-6 py-4 text-gray-600"><?= htmlspecialchars(findCategorieById($article['categorie_id'])) ?></td>
                         <td class="px-6 py-4">
 
                             <div class="flex items-center gap-2">
