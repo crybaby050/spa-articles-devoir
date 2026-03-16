@@ -9,6 +9,8 @@ require_once('fonction.php');  // N'OUBLIEZ PAS D'INCLURE LE FICHIER DES FONCTIO
 $page = $_REQUEST['page'] ?? 'liste';
 if ($page == 'liste'){
     require_once __DIR__ . '/liste.php';
+}else{
+    echo 'Page vide';
 }
 ?>
 </body>
