@@ -12,6 +12,15 @@ function findCategorieById(int $id):string{
     return null;
 }
 
+function findOneArticle($id):array{
+    foreach($_SESSION['articles'] as $article){
+        if($article['id'] == $id){
+            return $article;
+        }
+    }
+    return [];
+}
+
 function newId() {
     $maxId = 0;
     if(isset($_SESSION['articles'])) {

@@ -13,3 +13,10 @@ if(isset($_POST['enregistrer'])){
     addArticles($titre, $categorie, $cont);
     header("Location:".WEBROOT."?page=liste");
 }
+
+//Traitement de la page detail
+// Vérifier si un ID est fourni
+if(isset($_GET['id']) && !empty($_GET['id'])) {
+    $id = (int)$_GET['id'];
+    $article = findOneArticle($id);
+} 
