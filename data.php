@@ -66,3 +66,23 @@ if(!isset($_SESSION['articles'])){
     ]
 ];
 }
+if(!isset($_SESSION['categories'])){
+    $_SESSION['categories']=[
+        [
+            'id' => 1,
+            'libelle' => "Electronique",
+        ],
+        [
+            'id' => 2,
+            'libelle' => "Vetement",
+        ],
+        [
+            'id' => 3,
+            'libelle' => "Friperie",
+        ],
+        [
+            'id' => 4,
+            'libelle' => "Meuble",
+        ]
+    ];
+}
